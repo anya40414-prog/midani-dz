@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميداني الجزائر - نظام المفقودات والموجودات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-search"></i>
+                <h1>ميداني <span class="algeria-flag">🇩🇿</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#" class="nav-link" data-page="add"><i class="fas fa-plus-circle"></i> إضافة إعلان</a>
+                <a href="#" class="nav-link" data-page="my-ads"><i class="fas fa-list"></i> إعلاناتي</a>
+                <a href="#" class="nav-link" data-page="search"><i class="fas fa-search"></i> البحث</a>
+                <a href="#" class="nav-link" data-page="profile"><i class="fas fa-user"></i> الملف الشخصي</a>
+                <a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> عن التطبيق</a>
+            </div>
+            <div class="user-info">
+                <span id="current-user">زائر</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- الصفحة الرئيسية - قائمة الإعلانات -->
+        <section id="home-page" class="page active">
+            <div class="page-header">
+                <h2><i class="fas fa-list"></i> الإعلانات الأخيرة في الجزائر</h2>
+            </div>
+            <div class="algeria-info">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>خاص بالجزائر فقط</h3>
+                    <p>التطبيق مخصص لمساعدة المواطنين الجزائريين في استرجاع ممتلكاتهم المفقودة</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>رقم الطوارئ الجزائري</h3>
+                    <p>1548 - الشرطة</p>
+                </div>
+            </div>
+            <div class="controls">
+                <select id="filter-type" class="filter-select">
+                    <option value="all">جميع الإعلانات</option>
+                    <option value="lost">مفقود</option>
+                    <option value="found">موجود</option>
+                </select>
+                <select id="filter-city" class="filter-select">
+                    <option value="all">جميع الولايات</option>
+                </select>
+            </div>
+            <div id="ads-container" class="ads-grid"></div>
+        </section>
+
+        <!-- صفحة إضافة إعلان -->
+        <section id="add-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-plus-circle"></i> إضافة إعلان جديد</h2>
+                <p class="page-subtitle">أضف إعلانك لمساعدة الآخرين في إيجاد ممتلكاتهم</p>
+            </div>
+            <form id="add-ad-form" class="ad-form">
+                <div class="form-group">
+                    <label>نوع الإعلان *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="ad-type" value="lost" checked>
+                            <span><i class="fas fa-search"></i> غرض مفقود</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="ad-type" value="found">
+                            <span><i class="fas fa-hand-holding-heart"></i> غرض موجود</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-name">اسم الغرض *</label>
+                    <input type="text" id="item-name" required placeholder="مثال: جواز سفر، محفظة، هاتف...">
+                </div>
+
+                <div class="form-group">
+                    <label for="item-description">الوصف التفصيلي *</label>
+                    <textarea id="item-description" rows="4" required placeholder="صف الغرض بالتفصيل (اللون، الحجم، الماركة، المحتويات، أي علامات مميزة)..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-wilaya">الولاية *</label>
+                        <select id="item-wilaya" required>
+                            <option value="">اختر الولاية</option>
+                            <!-- سيتم تعبئتها عبر JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-commune">البلدية</label>
+                        <input type="text" id="item-commune" placeholder="اسم البلدية (اختياري)">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-date">تاريخ الفقدان/العثور *</label>
+                        <input type="date" id="item-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-time">التوقيت التقريبي</label>
+                        <input type="time" id="item-time">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-category">فئة الغرض</label>
+                    <select id="item-category">
+                        <option value="">اختر الفئة</option>
+                        <option value="مستندات">مستندات رسمية</option>
+                        <option value="مال">أموال ومجوهرات</option>
+                        <option value="إلكترونيات">أجهزة إلكترونية</option>
+                        <option value="ملابس">ملابس وإكسسوارات</option>
+                        <option value="حيوانات">حيوانات أليفة</option>
+                        <option value="مفاتيح">مفاتيح</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة الغرض (اختياري)</label>
+                    <div class="image-upload">
+                        <input type="file" id="item-image" accept="image/*">
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>انقر أو اسحب الصورة هنا</p>
+                            <small>الحد الأقصى للحجم: 5MB</small>
+                        </div>
+                        <div id="image-preview"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-method">طريقة التواصل *</label>
+                    <select id="contact-method" required>
+                        <option value="message">رسالة داخل التطبيق</option>
+                        <option value="phone">رقم هاتف</option>
+                        <option value="email">بريد إلكتروني</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="phone-field" style="display: none;">
+                    <label for="phone-number">رقم الهاتف</label>
+                    <div class="phone-input">
+                        <span class="country-code">+213</span>
+                        <input type="tel" id="phone-number" pattern="[0-9]{9}" placeholder="5XX XX XX XX">
+                    </div>
+                    <small>أدخل 9 أرقام بدون الصفر الأول (مثال: 5XX XX XX XX)</small>
+                </div>
+
+                <div class="form-group" id="email-field" style="display: none;">
+                    <label for="email-address">البريد الإلكتروني</label>
+                    <input type="email" id="email-address" placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span>أوافق على <a href="#" class="terms-link">شروط الاستخدام</a></span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> نشر الإعلان</button>
+                    <button type="button" id="cancel-add" class="btn btn-secondary"><i class="fas fa-times"></i> إلغاء</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- صفحة إعلاناتي -->
+        <section id="my-ads-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-list"></i> إعلاناتي</h2>
+                <p class="page-subtitle">إعلاناتك المنشورة في تطبيق ميداني الجزائر</p>
+            </div>
+            <div id="my-ads-container" class="ads-grid"></div>
+        </section>
+
+        <!-- صفحة البحث -->
+        <section id="search-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-search"></i> البحث في الإعلانات</h2>
+                <p class="page-subtitle">ابحث عن الأغراض المفقودة أو الموجودة في الجزائر</p>
+            </div>
+            <form id="search-form" class="search-form">
+                <div class="form-group">
+                    <label for="search-keyword">كلمة البحث</label>
+                    <input type="text" id="search-keyword" placeholder="ابحث باسم الغرض أو الوصف...">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="search-wilaya">الولاية</label>
+                        <select id="search-wilaya">
+                            <option value="">جميع الولايات</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="search-type">نوع الإعلان</label>
+                        <select id="search-type">
+                            <option value="all">الكل</option>
+                            <option value="lost">مفقود</option>
+                            <option value="found">موجود</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="search-category">فئة الغرض</label>
+                        <select id="search-category">
+                            <option value="">جميع الفئات</option>
+                            <option value="مستندات">مستندات رسمية</option>
+                            <option value="مال">أموال ومجوهرات</option>
+                            <option value="إلكترونيات">أجهزة إلكترونية</option>
+                            <option value="ملابس">ملابس وإكسسوارات</option>
+                            <option value="حيوانات">حيوانات أليفة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="search-date">التاريخ</label>
+                        <input type="date" id="search-date">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> بحث</button>
+                <button type="button" id="clear-search" class="btn btn-secondary"><i class="fas fa-eraser"></i> مسح البحث</button>
+            </form>
+            <div id="search-results" class="ads-grid"></div>
+        </section>
+
+        <!-- صفحة الملف الشخصي -->
+        <section id="profile-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-user"></i> الملف الشخصي</h2>
+                <p class="page-subtitle">إدارة حسابك في تطبيق ميداني الجزائر</p>
+            </div>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                        <div class="profile-info">
+                            <h3 id="profile-username">زائر</h3>
+                            <p class="profile-location"><i class="fas fa-map-marker-alt"></i> الجزائر 🇩🇿</p>
+                            <p class="profile-stats"><span id="ads-count">0</span> إعلان نشط</p>
+                        </div>
+                    </div>
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-group">
+                            <label for="username">اسم المستخدم *</label>
+                            <input type="text" id="username" required placeholder="أدخل اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-phone">رقم الهاتف</label>
+                            <div class="phone-input">
+                                <span class="country-code">+213</span>
+                                <input type="tel" id="user-phone" pattern="[0-9]{9}" placeholder="5XX XX XX XX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">البريد الإلكتروني (اختياري)</label>
+                            <input type="email" id="user-email" placeholder="example@email.dz">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-wilaya">الولاية</label>
+                            <select id="user-wilaya">
+                                <option value="">اختر ولايتك</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
+                    </form>
+                    <div class="profile-actions">
+                        <button id="change-password" class="btn btn-secondary"><i class="fas fa-key"></i> تغيير كلمة المرور</button>
+                        <button id="delete-account" class="btn btn-danger"><i class="fas fa-trash"></i> حذف الحساب</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة عن التطبيق -->
+        <section id="about-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-info-circle"></i> عن تطبيق ميداني الجزائر</h2>
+            </div>
+            <div class="about-container">
+                <div class="about-card">
+                    <div class="about-header">
+                        <div class="about-logo">
+                            <i class="fas fa-search"></i>
+                            <h3>ميداني <span class="algeria-flag">🇩🇿</span></h3>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <h4><i class="fas fa-star"></i> نبذة عن التطبيق</h4>
+                        <p>تطبيق "ميداني" هو منصة جزائرية متخصصة في مساعدة المواطنين على استرجاع ممتلكاتهم المفقودة وتوصيل الأغراض الموجودة إلى أصحابها الحقيقيين. تم تصميم التطبيق خصيصاً للبيئة الجزائرية مع مراعاة خصوصية المجتمع واحتياجاته.</p>
+                        
+                        <h4><i class="fas fa-bullseye"></i> أهداف التطبيق</h4>
+                        <ul class="about-list">
+                            <li><i class="fas fa-check-circle"></i> تسهيل عملية استرجاع المفقودات في الجزائر</li>
+                            <li><i class="fas fa-check-circle"></i> تعزيز روح التضامن بين أفراد المجتمع الجزائري</li>
+                            <li><i class="fas fa-check-circle"></i> توفير منصة آمنة وسهلة الاستخدام</li>
+                        </ul>
+                        
+                        <h4><i class="fas fa-phone-alt"></i> طوارئ الجزائر</h4>
+                        <div class="emergency-contacts">
+                            <div class="emergency-item"><i class="fas fa-police-box"></i><div><strong>الشرطة</strong><p>1548 أو 17</p></div></div>
+                            <div class="emergency-item"><i class="fas fa-ambulance"></i><div><strong>الإسعاف</strong><p>14</p></div></div>
+                            <div class="emergency-item"><i class="fas fa-fire-extinguisher"></i><div><strong>الحماية المدنية</strong><p>14</p></div></div>
+                        </div>
+                        
+                        <div class="about-footer">
+                            <p>© 2024 ميداني الجزائر 🇩🇿 - جميع الحقوق محفوظة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- المودالات -->
+    <div id="ad-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="ad-detail-content"></div>
+        </div>
+    </div>
+
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="contact-content"></div>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    <div id="toast-container"></div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>ميداني الجزائر</h3>
+                <p>منصة جزائرية لاسترجاع المفقودات وتعزيز التضامن الاجتماعي</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#" data-page="home">الرئيسية</a>
+                <a href="#" data-page="add">إضافة إعلان</a>
+                <a href="#" data-page="about">عن التطبيق</a>
+            </div>
+            <div class="footer-section">
+                <h3>معلومات قانونية</h3>
+                <a href="#">شروط الاستخدام</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 ميداني الجزائر 🇩🇿 - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
